@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+out/
+.DS_Store
+public/logo.png
+public/qr.svg
+public/audio/*.mp3
+public/audio/*.wav
+public/recordings/*.mp4
+!public/recordings/.gitkeep
+
+__pycache__/

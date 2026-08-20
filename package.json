@@ -1,0 +1,32 @@
+{
+  "name": "dsha-promo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Programmatic review and master renders for the DSHA beta promo.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "generate:sfx": "python scripts/generate_sfx.py",
+    "generate:voice": "python scripts/generate_voice.py",
+    "prepare:media": "npm run generate:sfx && npm run generate:voice && npm run prepare:assets",
+    "render:review": "npm run prepare:assets && node scripts/render.mjs review",
+    "render:master": "node scripts/validate-master.mjs && npm run prepare:assets && node scripts/render.mjs master"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.514",
+    "@remotion/media": "4.0.514",
+    "lucide-react": "1.33.0",
+    "qrcode": "1.5.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.514"
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}
