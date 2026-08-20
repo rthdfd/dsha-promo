@@ -1,0 +1,25 @@
+export const mediaManifest = {
+  logo: false,
+  qr: false,
+  recordings: {
+    '01-install.mp4': false,
+    '02-launch.mp4': false,
+    '03-webui.mp4': false,
+    '04-terminal.mp4': false,
+    '05-plugins.mp4': false,
+    '06-workspace.mp4': false,
+  },
+  audio: {
+    'narration-01.mp3': false,
+    'narration-02.mp3': false,
+    'narration-03.mp3': false,
+    'narration-04.mp3': false,
+    'narration-05.mp3': false,
+    'narration-06.mp3': false,
+    'bed.wav': false,
+    'impact.wav': false,
+    'layer.wav': false,
+    'transition.wav': false,
+    'success.wav': false,
+  },
+} as const;
