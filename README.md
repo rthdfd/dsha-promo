@@ -68,7 +68,7 @@
 │   ├── generate_voice.py       # 用 edge-tts 生成临时中文女声
 │   ├── render.mjs              # 调 Remotion CLI 渲染（固定参数包装）
 │   ├── validate-master.mjs     # 母版前置门禁：检查 6 段录屏是否齐
-│   └── node-network-fallback.cjs  # 受限系统环境兼容层（可绕过网络接口枚举失败）
+│   └── node-network-fallback.cjs  # 受限系统环境兼容层（网络接口枚举失败时自动兜底）
 ├── src/
 │   ├── index.ts                # 入口
 │   ├── Root.tsx                # 注册 Review/Master 两个 Composition
@@ -87,7 +87,7 @@
 ```
 
 > **唯一真源：`src/timeline.ts`**
-> 帧数、镜头起止、旁白文案、每条旁白对应文件、联动 captions / shots，全部集中在这里。想调整时长/文案/顺序，先改这里，不要在别处散改。
+> 帧数、镜头起止、旁白文案、每条旁白对应文件、联动 captions / shots，全部集中在 one place。想调整时长/文案/顺序，先改这里，不要在别处散改。
 
 ---
 
@@ -95,12 +95,12 @@
 
 ```text
 镜头   帧区间         秒区        内容                         对应配音
-S01 0 – 135        0.0–4.5   开场反套壳
-S02 120 – 359      4.0–12.0  五层栈拆解                narration-02
-S03 345 – 599      11.5–20.0 环境安装                  narration-03
-S04 585 – 794      19.5–26.5 启动 WebUI                narration-04
-S05 780 – 959      26.0–32.0 能力链(终端/插件/工作区)    narration-05
-S06 960 – 1049     32.0–35.0 Beta 结尾卡              narration-06
+S01 0 – 135        0.0–4.5    开场确立定位            narration-01
+S02 120 – 359      4.0–12.0   五层运行栈拆解          narration-02
+S03 345 – 599      11.5–20.0  环境安装                 narration-03
+S04 585 – 794      19.5–26.5  启动 Web UI             narration-04
+S05 780 – 959      26.0–32.0  能力链(终端/插件/工作区)  narration-05
+S06 960 – 1049     32.0–35.0  Beta 结尾卡             narration-06
 ```
 
 - `premountFor` 只是为了淡入；真正的镜头帧由 `Sequence from/duration` 决定。
@@ -109,7 +109,7 @@ S06 960 – 1049     32.0–35.0 Beta 结尾卡              narration-06
 
 ## 5. 渲染（两个入口）
 
-### 入口 A：GitHub Actions（推荐，零本地依赖、可手机出片）
+### 入口 A：GitHub Actions（推荐，零本地依赖、可手机出片)
 
 1. 打开仓库 **Actions 页**；
 2. 左侧选「**Render DSHA promo**」，右侧 **Run workflow**；
@@ -155,7 +155,7 @@ npm run render:master    # 母版（需先有 6 段录屏 + 门禁通过）
 2. 运行 `npm run prepare:media` 重新生成媒体清单；
 3. Run workflow 并选 `master`。
 
-> `src/media-manifest.ts` 是运行期自动生成的（`prepare-assets.mjs` 写回），表示当前哪些素材存在。**永远不要手改**，每次 `prepare:media` 会覆盖。
+> `src/media-manifest.ts` 是运行期自动生成的（`prepare-assets.mjs` 写回），表示当前哪些素材存在。**永远不要手改**，每次修改都会建立 coverage 索引。
 
 ---
 
@@ -189,10 +189,10 @@ npm run render:master    # 母版（需先有 6 段录屏 + 门禁通过）
 
 ---
 
-## 9. 母版门禁（防止误发布）
+## 9. 母版门禁（防止误发布)
 
 - `scripts/validate-master.mjs` 在渲染母版前**硬校验** 6 个录屏文件；
-- 缺任何一个 → `throw` 失败，绝不静默用占位代替；
+- 缺任何一个 → 脚本主动退出，绝不静默用占位代替；
 - 因此母版阶段不会出现「把占位当成品发布」。
 
 ---
@@ -238,7 +238,7 @@ npm run render:master    # 母版（需先有 6 段录屏 + 门禁通过）
 
 - [qiannianhuanxiang/DSHA](https://github.com/qiannianhuanxiang/DSHA)（上游）
 - Remotion 文档：<https://www.remotion.dev/docs>
-- 配色/UI 从 DSHA `app/src/main/res`（colors/layout）反推，保证“很 DSHA”
+- 配色/UI 参考 DSHA `app/src/main/res`（colors/layout）统一还原，保证“很 DSHA”
 
 ---
 
